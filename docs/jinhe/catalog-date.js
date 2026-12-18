@@ -1,0 +1,1 @@
+window.CATALOG_DATE="2026-12-12";

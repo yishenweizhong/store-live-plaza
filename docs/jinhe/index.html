@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161823" media="(min-width:761px)"><meta name="theme-color" content="#ffffff" media="(max-width:760px)"><meta name="description" content="津河省区片区门店直播巡查。">
+<title>津河省区 · 门店直播广场</title><link rel="stylesheet" href="/store-live-plaza/jinhe/style.css?v=400a2c06a3078822">
+<script defer src="/store-live-plaza/jinhe/cover-metrics.js?v=a57239ada6026823"></script><script defer src="/store-live-plaza/jinhe/catalog-date.js?v=45e2af1cd06dba74"></script><script defer src="/store-live-plaza/jinhe/catalog.js?v=2168ac65d4f719ca"></script><script defer src="/store-live-plaza/jinhe/preview.js?v=b62af5afad354553"></script><script defer src="/store-live-plaza/jinhe/app.js?v=e84e2bb1c5f4df50"></script><meta name="github-region" content="津河"><script src="/store-live-plaza/jinhe/github-adapter.js"></script></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-live" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="4"/store-live-plaza/jinhe/><path d="m8 2 4 5 4-5m-5 9 4 2-4 2z"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-all" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/store-live-plaza/jinhe/><path d="m10 8 6 4-6 4z"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-offline" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/store-live-plaza/jinhe/><path d="M8 21h8m-8-9h8"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/store-live-plaza/jinhe/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4m0 2v.1"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-missing" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/store-live-plaza/jinhe/><path d="M3 20c0-4 3-6 7-6 1 0 2 .1 3 .5M18 13v7m-3.5-3.5h7"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/store-live-plaza/jinhe/><path d="m16 16 5 5"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-scope" viewBox="0 0 24 24"><path d="M3 7h7m5 0h6M3 17h12m4 0h2"/store-live-plaza/jinhe/><circle cx="12.5" cy="7" r="2.5"/store-live-plaza/jinhe/><circle cx="16.5" cy="17" r="2.5"/store-live-plaza/jinhe/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m.5-8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/store-live-plaza/jinhe/></symbol>
+</svg>
+<a class="skip" href="#wall">跳到门店列表</a>
+<header class="topbar">
+ <a class="brand" href="/store-live-plaza/jinhe/" aria-label="津河直播广场首页"><svg class="icon" aria-hidden="true"><use href="#i-live"/store-live-plaza/jinhe/></svg><span>津河直播广场</span></a>
+ <!--product-nav-->
+ <form class="search" id="search-form" role="search"><input type="search" id="q" maxlength="100" aria-label="搜索门店、主播、抖音号或POI" placeholder="搜索门店、主播或抖音号" enterkeyhint="search"><button type="submit" aria-label="搜索"><svg class="icon" aria-hidden="true"><use href="#i-search"/store-live-plaza/jinhe/></svg><span>搜索</span></button></form>
+ <button id="share" class="top-action" aria-label="复制当前范围链接" title="复制当前范围链接"><svg class="icon" aria-hidden="true"><use href="#i-share"/store-live-plaza/jinhe/></svg><span>分享</span></button>
+</header>
+<nav id="districts" aria-label="片区巡店"></nav>
+<main><div class="channel-row"><nav id="halls" aria-label="选择直播广场"></nav><!--channels--></div><div class="scopebar"><nav id="tabs" aria-label="当前片区门店直播状态"></nav><button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters"><svg class="icon" aria-hidden="true"><use href="#i-scope"/store-live-plaza/jinhe/></svg><span>筛选</span></button></div>
+<section id="filters" hidden aria-label="范围与数据"><div class="selects">
+ <label hidden>省区<select id="region"></select></label><label>片区<select id="area"></select></label><label>城市<select id="city"></select></label><input type="hidden" id="kind">
+</div><div class="statusline"><span id="health"></span><div><button id="reset">重置筛选</button><button id="refresh">刷新状态</button></div></div></section>
+<input hidden id="share-url" readonly aria-label="当前范围链接"><p id="feedback" role="status"></p>
+<h1 class="sr" id="title">全部门店</h1><div class="range-summary"><p id="meta" role="status"></p><button type="button" id="scope-clear" hidden>清除条件 ×</button></div><div class="notice" id="connection" hidden><span id="source-note" role="status"></span> <a id="recent-rooms" hidden>看昨日场次 ›</a></div>
+<noscript>请启用 JavaScript 查看门店和开播状态。</noscript><div id="wall" tabindex="-1" aria-label="门店列表"></div><button id="more" hidden>查看更多门店</button>
+<footer>门店与账号名单 <time id="catalog-date"></time> · 每 15 秒刷新状态，4 分钟前的结果不再显示。未播仅指已关联账号。</footer></main>
+<dialog id="detail" aria-labelledby="store" aria-describedby="desc"><button id="close" aria-label="关闭门店详情">×</button><small id="where"></small><h2 id="store"></h2><p id="desc"></p><div id="list"></div></dialog>
+</body></html>
