@@ -96,7 +96,7 @@
   if(document.hidden||dialog.open||checking||Date.now()-lastCheck<60000)return;
   if(businessDay()!==yesterday){location.reload();return}
   const hint=document.querySelector('meta[name="plaza-videos"]')?.content,pinned=hint&&new URL(hint,location.origin).searchParams.get('v');if(!pinned)return;
-  lastCheck=Date.now();checking=true;try{const r=await fetch('/store-live-plaza/ludong/videos.json',{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(8000)}),tag=r.headers.get('ETag')?.match(/store-live-plaza/ludong/[0-9a-f]{32}/i)?.[0];if(r.ok&&tag&&!tag.startsWith(pinned)&&!dialog.open)location.reload()}catch{}finally{checking=false}
+  lastCheck=Date.now();checking=true;try{const r=await fetch('/store-live-plaza/ludong/videos.json',{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(8000)}),tag=r.headers.get('ETag')?.match(/[0-9a-f]{32}/i)?.[0];if(r.ok&&tag&&!tag.startsWith(pinned)&&!dialog.open)location.reload()}catch{}finally{checking=false}
  }
  setInterval(checkVersion,300000);document.addEventListener('visibilitychange',checkVersion);
  $('retry').onclick=load;load()

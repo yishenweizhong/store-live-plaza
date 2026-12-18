@@ -2,7 +2,7 @@ const $=s=>document.getElementById(s),data=window.CATALOG;
 const labels={all:'全部',live:'正在直播',open:'房间开放',offline:'已确认未播',unknown:'状态未确认',missing:'待补账号'};
 const why={platform:'抖音这次未返回可用的房间状态',identity:'本次返回的主播身份与台账未能对上',clock:'平台返回的观测时间不够新',network:'本次查询超时或网络未响应',ambiguous:'房间编号不一致，无法判断',room_owner:'返回的房间不属于该主播',no_room:'没有返回明确的在播或结束信号',room_state:'平台返回了无法确认含义的房间状态'};
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const normalize=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/store-live-plaza/jinhe/[\s()（）··-]/g,'').replace(/store-live-plaza/jinhe/^@/,'');
+const normalize=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s()（）··-]/g,'').replace(/^@/,'');
 const fields=['region','area','city','kind','q'],types=['蓝V','职人'];
 const index=new Map(data.map(s=>[s.key,normalize(s.name)]));
 const lookup=new Map(data.flatMap(s=>s.accounts.map(a=>[a.id,normalize(a.nick)+'\n'+normalize(a.id)])));
@@ -59,7 +59,7 @@ function buildCard({s,acc,k,live}){
  title.title=s.name;
  b.title=s.name+' · '+location;wrap.append(b);
  if(live.length){
-  const a=live[0],r=fresh(a),who=btn('@'+a.nick.replace(/store-live-plaza/jinhe/^@/,''),e=>openDetail(s,e.currentTarget),'host-name');who.dataset.detail=s.key;who.title='查看各账号与本场数据';who.setAttribute('aria-label','查看'+s.name+'的主播账号');
+  const a=live[0],r=fresh(a),who=btn('@'+a.nick.replace(/^@/,''),e=>openDetail(s,e.currentTarget),'host-name');who.dataset.detail=s.key;who.title='查看各账号与本场数据';who.setAttribute('aria-label','查看'+s.name+'的主播账号');
   line.append(make('small',a.type==='蓝V'?'蓝 V':a.type,'cover-kind'),who);caption.className='live-caption';caption.append(title,line);wrap.append(caption);
   b.append(make('span',direct?'直播中':`${live.length} 路在播`,'on-air'));
   b.append(PlazaCover.strip(r.likes,sessionText(r).pay,'封面直播间本场点赞','本场支付'));b.dataset.label=b.getAttribute('aria-label');
@@ -67,7 +67,7 @@ function buildCard({s,acc,k,live}){
  }else{
   if(s.workCover){const thumb=make('span',null,'owned-thumb'),im=make('img');thumb.title=`${s.workCover.day} 门店绑定账号作品，不是直播画面`;im.alt='';im.loading='lazy';im.decoding='async';im.onerror=()=>{thumb.remove();b.classList.remove('has-thumb')};im.src=s.workCover.src;thumb.append(im,make('small','门店作品'));b.classList.add('has-thumb');b.append(thumb)}
   const kind=$('kind').value;b.append(make('span',k==='missing'&&kind?'待补'+kind+'号':labels[k],'room-state'));
-  const reason=k==='unknown'?cardReason(acc).replace(/store-live-plaza/jinhe/ ›$/,''):location;const sub=make('b',reason);sub.title=reason;line.append(sub);
+  const reason=k==='unknown'?cardReason(acc).replace(/ ›$/,''):location;const sub=make('b',reason);sub.title=reason;line.append(sub);
   const meta=acc.length?`${kind||[...new Set(acc.map(a=>a.type))].join('/store-live-plaza/jinhe/')} · ${acc.length} 号`:location;
   caption.append(title,line);b.append(caption,make('span',meta,'account-kind'))
  }
