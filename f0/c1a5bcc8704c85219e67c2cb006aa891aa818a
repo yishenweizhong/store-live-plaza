@@ -1,0 +1,74 @@
+README.md
+  h_b23a6a8439c0dd 1-7
+docs/index.html
+  h_b23a6a8439c0dd 1
+docs/jinhe/app.js
+  h_b23a6a8439c0dd 1-210
+docs/jinhe/catalog-date.js
+  h_b23a6a8439c0dd 1
+docs/jinhe/catalog.js
+  h_b23a6a8439c0dd 1
+docs/jinhe/cover-metrics.js
+  h_b23a6a8439c0dd 1-35
+docs/jinhe/github-adapter.js
+  h_b23a6a8439c0dd 1-29
+docs/jinhe/index.html
+  h_b23a6a8439c0dd 1-36
+docs/jinhe/preview.js
+  h_b23a6a8439c0dd 1-61
+docs/jinhe/style.css
+  h_b23a6a8439c0dd 1-199
+docs/jinhe/vendor/Hlsjs-Apache-2.0.txt
+  h_b23a6a8439c0dd 1-28
+docs/jinhe/vendor/hls.min.js
+  h_b23a6a8439c0dd 1-2
+docs/ludong/app.js
+  h_b23a6a8439c0dd 1-210
+docs/ludong/catalog-date.js
+  h_b23a6a8439c0dd 1
+docs/ludong/catalog.js
+  h_b23a6a8439c0dd 1
+docs/ludong/cover-metrics.js
+  h_b23a6a8439c0dd 1-35
+docs/ludong/github-adapter.js
+  h_b23a6a8439c0dd 1-29
+docs/ludong/index.html
+  h_b23a6a8439c0dd 1-37
+docs/ludong/live-history.json
+  h_b23a6a8439c0dd 1
+docs/ludong/live-rank.js
+  h_b23a6a8439c0dd 1-45
+docs/ludong/plaza-controls.js
+  h_b23a6a8439c0dd 1-65
+docs/ludong/preview.js
+  h_b23a6a8439c0dd 1-61
+docs/ludong/product.css
+  h_b23a6a8439c0dd 1-46
+docs/ludong/style.css
+  h_b23a6a8439c0dd 1-199
+docs/ludong/vendor/Hlsjs-Apache-2.0.txt
+  h_b23a6a8439c0dd 1-28
+docs/ludong/vendor/hls.min.js
+  h_b23a6a8439c0dd 1-2
+docs/ludong/videos.css
+  h_b23a6a8439c0dd 1-38
+docs/ludong/videos.html
+  h_b23a6a8439c0dd 1-25
+docs/ludong/videos.js
+  h_b23a6a8439c0dd 1-103
+docs/ludong/videos.json
+  h_b23a6a8439c0dd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "f0c1a5bcc8704c85219e67c2cb006aa891aa818a",
+  "prompts": {},
+  "humans": {
+    "h_b23a6a8439c0dd": {
+      "author": "unknown"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
