@@ -7,10 +7,18 @@
  window.fetch=async(input,options={})=>{
   const url=new URL(typeof input==='string'?input:input.url,location.href);
   if(url.origin===location.origin&&url.pathname==='/api/status'){
-   const result=await nativeFetch(raw+'status.json?t='+Date.now(),{cache:'no-store',signal:options.signal});
-   if(!result.ok)return result;
-   const packet=await result.json(),j=packet.regions?.[region];
-   if(!j||!Number.isSafeInteger(packet.publishedAt))throw Error('状态数据格式无效');
+   // Each minute has an immutable file, written in advance. Never reuse a
+   // mutable branch URL or expose a GitHub token to work around API limits.
+   let packet;
+   for(let back=0;back<3;back++){
+    const minute=Math.floor(Date.now()/60000)-back;
+    const result=await nativeFetch(raw+'snapshots/'+minute+'.json',{signal:options.signal});
+    if(result.status===404)continue;
+    if(!result.ok)return result;
+    packet=await result.json();break;
+   }
+   const j=packet?.regions?.[region];
+   if(!j||!Number.isSafeInteger(packet.publishedAt))throw Error('暂无有效观测快照');
    // A cached producer timestamp must never reset the age of an observation.
    const clock=Date.now();
    return new Response(JSON.stringify({...j,now:clock}),{headers:{
