@@ -1,0 +1,20 @@
+docs/jinhe/index.html
+  h_b23a6a8439c0dd 9-17,21,23-24,27
+docs/ludong/index.html
+  h_b23a6a8439c0dd 9-17,21,24-25,28
+docs/ludong/videos.html
+  h_b23a6a8439c0dd 5-6,9,11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "dbeca8086e1f57a64c61b91e05d06be68ede8488",
+  "prompts": {},
+  "humans": {
+    "h_b23a6a8439c0dd": {
+      "author": "unknown"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
