@@ -1,0 +1,30 @@
+docs/jinhe/app.js
+  h_b23a6a8439c0dd 5,62,70
+docs/jinhe/index.html
+  h_b23a6a8439c0dd 6
+docs/jinhe/vendor/hls.min.js
+  h_b23a6a8439c0dd 1
+docs/ludong/app.js
+  h_b23a6a8439c0dd 5,62,70
+docs/ludong/index.html
+  h_b23a6a8439c0dd 6
+docs/ludong/vendor/hls.min.js
+  h_b23a6a8439c0dd 1
+docs/ludong/videos.html
+  h_b23a6a8439c0dd 2
+docs/ludong/videos.js
+  h_b23a6a8439c0dd 99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "8e04bfd8b06ebc28c1c14826d5465bd5a635f2a4",
+  "prompts": {},
+  "humans": {
+    "h_b23a6a8439c0dd": {
+      "author": "unknown"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
